@@ -16,6 +16,8 @@
 - AC2: WHEN {{触发条件}} THE SYSTEM SHALL {{系统响应}}
 - AC3: IF {{前置状态}} THEN THE SYSTEM SHALL {{约束行为}}
 
+EARS 句式：`WHEN〈触发〉THE SYSTEM SHALL〈响应〉`、`IF〈前置状态〉THEN THE SYSTEM SHALL〈约束行为〉`；每条稳定编号（AC1、AC2…）供 G3 自检与 G5 收敛追溯。G1 澄清答案与 PRD 冲突时以答案为准显式覆盖；术语全文统一；模糊形容词（易用 / 灵活）换成可判定指标；只写需求与 AC，不复述 PRD 原文。
+
 ## 非功能需求（NFR 适用性，逐项判，不适用的写明理由）
 
 | 维度 | 是否适用 | 说明 / 对应 AC |

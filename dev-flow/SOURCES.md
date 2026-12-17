@@ -1,0 +1,29 @@
+# dev-flow 借鉴来源与维护验收
+
+> 维护用文档，不随 skill 调用加载。
+
+## 借鉴来源（版本基准）
+
+本 skill 对以下仓库为**思想借鉴，无代码依赖**，上游升级不要求同步；仅当上游方法论大改版时（如粒度定义 / 验证规则 / 调查流程重构），人工看 release notes 决定是否吸收，核对后更新此处版本号（括号内为版本发布日或所核对主干的提交日）：
+
+- [obra/superpowers](https://github.com/obra/superpowers) `v7.1.0`（2026-12-12）：writing-plans 的「写给没见过代码库的工程师」、任务粒度与交付前自检（G3/G4）；systematic-debugging 的根因铁律、调查阶段、组件边界取证、正常样本对照、假设验证纪律与在源头修（B1/B2）；verification-before-completion 的验证铁律与借口对照表（G5/B3）；brainstorming 的回放确认、澄清纪律、动态升档与小改动轻路径（G1/G4）；executing-plans 的裁决落盘、进度台账与审查分级处置（G4/G6）
+- [github/spec-kit](https://github.com/github/spec-kit) `v1.5.1`（2026-12-15）：spec 的用户故事 + EARS 验收标准结构与稳定编号追溯（G2/G3/G5）；bug 三步 assess→fix→test 模型（B1-B3）；clarify 的问题预算、回写不留矛盾与模糊词量化（G1/G2）；converge 的完成声明非证据、全量重验与四类差距（G5）
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `0.6.19`（2026-12-03）：任务完成标准要求运行时验证过而非仅编译通过（G4）；修 bug 流程的保留现场与防复发（B1/B3）；为了通过而降标的五种动作（G5/G6）
+- [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) `2.4.1`（2026-12-12）：测试与文档随任务落地、不攒到最后（G4）；设计文档按需创建（入口分档）；验证有检查被跳过时不得宣称就绪（G5）
+- [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) `1.25.0`（2026-12-12）：验证报告模板、多种结论状态、需人工验证清单与验证债跟踪（G5）；停滞计划与已完成区分（G4）
+- [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) 主干 `466d382`（2026-12-13）：按计划状态续做（入口）；实质性修复后再审一轮与停止条件（G6）；收尾复盘（G6）
+- [MageByte-Zero/spec-superflow](https://github.com/MageByte-Zero/spec-superflow) `2.1.0`（2026-10-26）：完成的定义是保存可核对的结果、带已知问题交付须用户确认（G4/G5）
+- [gmickel/flow-next](https://github.com/gmickel/flow-next) `9.20.3`（2026-12-12）：跳过的阶段必须带原因（G5）；修复后只复审一次（G6）；缺陷验证覆盖走到同一段坏代码的邻近情形（B3）
+- [GanyuanRan/Aegis](https://github.com/GanyuanRan/Aegis) `2.17.0`（2026-12-07）：完成验证独立于 TDD 开关（G4）；同类排查（B3）；完成时回写决策与规范（G6）；续做时旧声称被证伪须点名说明（G4/G5）；子 agent 显式要求全新上下文（子 agent 规则 / G6）
+- [AmazingAng/old-coder](https://github.com/AmazingAng/old-coder) 主干 `3b4e20a`（2026-11-24）：未跑的检查须分类标注且跳过不得记通过、不削弱验证（G5）
+
+## 维护验收（含 Token 成本）
+
+改 dev-flow 后，除功能一致性外逐项过：
+
+- [ ] `SKILL.md` 是否变长：常驻只留入口、阶段顺序、关键约束与模板引用，新细则优先进对应阶段模板
+- [ ] 是否有重复规则：同一规则只写一处，其他位置引用
+- [ ] 是否存在不必要的模板加载：进入哪一关读哪关的模板
+- [ ] 是否要求输出不必要的长报告：文档间引用而非复述，证据用路径 / 行号 / SHA / 结果摘要
+- [ ] 简单任务是否仍能走轻量路径：小改动、小 bug、普通 CRUD 不被额外检查拖重
+
