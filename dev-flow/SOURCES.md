@@ -9,7 +9,7 @@
 - [obra/superpowers](https://github.com/obra/superpowers) `v7.1.0`（2026-12-12）：writing-plans 的「写给没见过代码库的工程师」、任务粒度与交付前自检（G3/G4）；systematic-debugging 的根因铁律、调查阶段、组件边界取证、正常样本对照、假设验证纪律与在源头修（B1/B2）；verification-before-completion 的验证铁律与借口对照表（G5/B3）；brainstorming 的回放确认、澄清纪律、动态升档与小改动轻路径（G1/G4）；executing-plans 的裁决落盘、进度台账与审查分级处置（G4/G6）
 - [github/spec-kit](https://github.com/github/spec-kit) `v1.5.1`（2026-12-15）：spec 的用户故事 + EARS 验收标准结构与稳定编号追溯（G2/G3/G5）；bug 三步 assess→fix→test 模型（B1-B3）；clarify 的问题预算、回写不留矛盾与模糊词量化（G1/G2）；converge 的完成声明非证据与四类差距（G5）
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) `0.6.19`（2026-12-03）：任务完成标准要求运行时验证过而非仅编译通过（G4）；修 bug 流程的保留现场与防复发（B1/B3）；为了通过而降标的五种动作（G5/G6）
-- [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) `2.4.1`（2026-12-12）：测试与文档随任务落地、不攒到最后（G4）；设计文档按需创建（入口分档）；验证有检查被跳过时不得宣称就绪（G5）；增量规格（ADDED / MODIFIED / REMOVED）与归档合并思路（G2 变化表达 / G5 回归范围）
+- [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) `2.4.1`（2026-12-12）：测试与文档随任务落地、不攒到最后（G4）；设计文档按需创建（入口分档）；验证有检查被跳过时不得宣称就绪（G5）；增量规格（ADDED / MODIFIED / REMOVED；`RENAMED` 为本 Skill 补充）与归档合并思路（G2 变化表达 / G5 回归范围）
 - [open-gsd/gsd-core](https://github.com/open-gsd/gsd-core) `1.25.0`（2026-12-12）：验证报告模板、多种结论状态、需人工验证清单与验证债跟踪（G5）；停滞计划与已完成区分（G4）
 - [bmad-code-org/BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) 主干 `466d382`（2026-12-13）：按计划状态续做（入口）；实质性修复后再审一轮与停止条件（G6）；收尾复盘（G6）
 - [MageByte-Zero/spec-superflow](https://github.com/MageByte-Zero/spec-superflow) `2.1.0`（2026-10-26）：完成的定义是保存可核对的结果、带已知问题交付须用户确认（G4/G5）
