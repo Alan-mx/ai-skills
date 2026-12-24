@@ -67,7 +67,17 @@
 
 G5 必须核对最终实际 diff。发现设计外的新增字段、接口、消费者、调用方或业务行为，回 G2 / G3 / G4；设计外的删除、重命名或语义变化同样处理，不得自动归为技术改动。
 
-> 最终 diff 以 G4 记录的 `BASE_SHA` 为基准：`git diff <BASE_SHA>` + `git status --porcelain=v1 -uall` + `git ls-files --others --exclude-standard`；未跟踪新文件读实际内容；涉及 ignored 路径时用 `git status --ignored` / 显式路径；有 submodule 时单独检查。工作区原本 dirty 时，按混合变更降级归因，不把用户原有修改算成本次改动。
+> 最终 diff 以 G4 记录的 `BASE_SHA` 为基准：`git diff <BASE_SHA>` + `git status --porcelain=v1 -uall` + `git ls-files --others --exclude-standard`；未跟踪新文件读实际内容；涉及 ignored 路径时用 `git status --ignored` / 显式路径；有 submodule 时单独检查。
+
+工作区归因按三档处理：
+
+| 情况 | 处理 |
+|---|---|
+| G4 开始时 clean | 正常用 `BASE_SHA` |
+| dirty，但初始修改与本次修改能可靠区分 | 分别记录 |
+| dirty，双方修改重叠或无法区分 | 标记混合变更 |
+
+混合变更可以审查全部实际变更，避免漏风险，但不能声称已准确隔离本次任务的 diff，也不能仅凭混合变更声称本次需求已独立验证完成；必要时请用户先整理工作区再恢复正常审查。G4 开始后 HEAD 因提交 / 切分支 / pull 发生非预期变化时，先确认比较范围，不自动归因于本次开发。
 
 | 证据 E | 原状态 S | 当前状态 S | 处置（复用 / 重跑 / 作废） | 仍成立或失效的依据 |
 |---|---|---|---|---|
