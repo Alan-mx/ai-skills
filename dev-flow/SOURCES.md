@@ -45,4 +45,5 @@
 - [ ] 完整性调查是否避免 `-m` 等截断；工具限制 / 输出截断 / 扫描失败是否记录未覆盖
 - [ ] G4 基线是否按 clean / 可区分 / 混合三档归因；G6 快照是否覆盖 ignored / submodule / spec-design，Reviewer 是否只读
 - [ ] research 报告是否默认仓库外；权威记录是否不写本机绝对路径、换设备仍可续做
+- [ ] 广域输出是否用 `Out-File -Encoding utf8` / 重定向落盘（不用 `Tee-Object`）；落盘前是否脱敏；B1 是否完整保留日志并按因果链提取
 
