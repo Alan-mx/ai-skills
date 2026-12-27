@@ -1,0 +1,3 @@
+node_modules/
+notify-config.json
+*.local.json

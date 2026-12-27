@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Notification adapter",
+    "description": "Auto-discovers the local notify-hook.js and notify-config.json and sends DSH completion and pending-request reminders. Never grants permission or reads script credentials. Completion uses your script's duration and channel delay settings; timed questions keep the DSH deadline."
+  }
+}

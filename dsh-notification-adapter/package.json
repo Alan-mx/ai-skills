@@ -1,0 +1,35 @@
+{
+  "name": "dsh-notification-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Notify through the user's existing command-hook script when DSH finishes a turn or a real user request is pending.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test notification.test.mjs"
+  },
+  "files": [
+    "index.js",
+    "notification.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT"
+}

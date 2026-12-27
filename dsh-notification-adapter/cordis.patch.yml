@@ -1,0 +1,13 @@
+- insert:
+    - id: dsh-notification-adapter
+      name: dsh-notification-adapter
+      config:
+        # Leave script/configPath unset to auto-discover the machine's effective
+        # notify-hook.js and notify-config.json under ~/.codex/hooks or ~/.claude.
+        # Override either with an absolute path only when the machine uses a custom location.
+        app: DSH
+        # Time to render a real question or approval before sending a reminder.
+        # Quick answers cancel the reminder; DSH's own timers are unchanged.
+        questionGraceMs: 1200
+        approvalGraceMs: 1000
+        hookTimeoutMs: 15000
