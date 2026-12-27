@@ -95,14 +95,14 @@ AI 编码 agent 的任务提醒钩子：**单文件 node 实现，零依赖**（
 ## 安装
 
 ```powershell
-# 1. 拷到任一固定绝对路径（本机约定 ~/.claude/，Claude 与 Codex 都引用这里）
-Copy-Item notify-hook.js C:\Users\<你>\.claude\
-Copy-Item notify-config.example.json C:\Users\<你>\.claude\notify-config.json   # 填好自己的 url/secret
+# 1. 拷到跨工具共用的固定目录（本机约定 ~/.ai-hooks/，不依赖 Claude Code / Codex / DSH 任一安装）
+Copy-Item notify-hook.js "$env:USERPROFILE\.ai-hooks\"
+Copy-Item notify-config.example.json "$env:USERPROFILE\.ai-hooks\notify-config.json"   # 填好自己的 url/secret
 ```
 
-2. 注册 hooks（**这两个文件都含个人凭据，永不入库**）：
+2. 注册 hooks（**notify-config.json 含个人凭据，永不入库**）：
 
-Claude Code `~/.claude/settings.json`：
+Claude Code `~/.claude/settings.json`（路径换成 `$env:USERPROFILE\.ai-hooks\`）：
 
 ```json
 "hooks": {
@@ -113,7 +113,7 @@ Claude Code `~/.claude/settings.json`：
 }
 ```
 
-Codex `~/.codex/hooks.json`（命令换成 `--app="Codex"`，其余同上；改完需在 Codex 里 `/hooks` 复核信任）：
+Codex `~/.codex/hooks.json`（路径换成 `$env:USERPROFILE\.ai-hooks\`，命令换成 `--app="Codex"`，其余同上；改完需在 Codex 里 `/hooks` 复核信任）：
 
 ```json
 "hooks": {
@@ -125,7 +125,7 @@ Codex `~/.codex/hooks.json`（命令换成 `--app="Codex"`，其余同上；改�
 3. 自检（把已启用渠道各打一遍，打印返回码；有失败渠道退出码为 1）：
 
 ```powershell
-node $env:USERPROFILE\.claude\notify-hook.js --app="Claude Code" --test
+node "$env:USERPROFILE\.ai-hooks\notify-hook.js" --app="Claude Code" --test
 ```
 
 4. 回归验证：`node notify-hook.test.js`，期望 `ALL PASS (32 cases)`。
@@ -139,11 +139,11 @@ node $env:USERPROFILE\.claude\notify-hook.js --app="Claude Code" --test
 | `--test` | 自检发送，忽略 `delaySec`、不写 pending |
 | `--job=<文件>` | 内部分离子进程入口，勿手动调用 |
 
-配置查找顺序：`--config=` > `NOTIFY_CONFIG` > `~/.claude/notify-config.json`（都没有则用内置默认值）。状态目录默认 `~/.claude/notify-state/`（配置 `stateDir` 可改），多客户端共用一个目录没有冲突（键是会话 ID）；配置缺失/损坏一律回落默认值，不报错。
+配置查找顺序：`--config=` > `NOTIFY_CONFIG` > `~/.ai-hooks/notify-config.json`（都没有则用内置默认值）。状态目录默认 `~/.ai-hooks/notify-state/`（配置 `stateDir` 可改），多客户端共用一个目录没有冲突（键是会话 ID）；配置缺失/损坏一律回落默认值，不报错。
 
 ## 维护约定
 
-本目录是**源**；`~/.claude/` 下是**生效副本**。修改流程：改本目录 → 跑测试全绿 → commit → 拷回 `~/.claude/`（Claude 与 Codex 共用这一个副本）。
+本目录是**源**；`~/.ai-hooks/` 下是**生效副本**。修改流程：改本目录 → 跑测试全绿 → commit → 拷回 `~/.ai-hooks/`（Claude Code、Codex、DSH 共用这一个副本）；卸载任一工具都不影响其余工具的提醒。
 
 ## 已知局限
 

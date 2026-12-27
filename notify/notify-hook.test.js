@@ -92,7 +92,7 @@ t('resolveApp 优先级与推断', () => {
 t('resolveConfigPath: --config > NOTIFY_CONFIG > 默认', () => {
   assert.strictEqual(hook.resolveConfigPath(['--config=D:/a.json'], { NOTIFY_CONFIG: 'D:/b.json' }), 'D:/a.json');
   assert.strictEqual(hook.resolveConfigPath([], { NOTIFY_CONFIG: 'D:/b.json' }), 'D:/b.json');
-  assert.ok(hook.resolveConfigPath([], {}).endsWith(path.join('.claude', 'notify-config.json')));
+  assert.ok(hook.resolveConfigPath([], {}).endsWith(path.join('.ai-hooks', 'notify-config.json')));
 });
 t('loadConfig: 文件缺失用默认值 / 用户配置覆盖渠道', () => {
   const d = hook.loadConfig(path.join(TMP, 'nope.json'));
@@ -107,7 +107,7 @@ t('loadConfig: 文件缺失用默认值 / 用户配置覆盖渠道', () => {
   assert.strictEqual(c.channels.desktop.enabled, true, '未覆盖的渠道保留默认');
 });
 t('stateDirOf: 默认目录 / 配置覆盖', () => {
-  assert.ok(hook.stateDirOf(hook.getDefaultConfig()).endsWith(path.join('.claude', 'notify-state')));
+  assert.ok(hook.stateDirOf(hook.getDefaultConfig()).endsWith(path.join('.ai-hooks', 'notify-state')));
   assert.strictEqual(hook.stateDirOf({ stateDir: 'D:/s' }), 'D:/s');
 });
 

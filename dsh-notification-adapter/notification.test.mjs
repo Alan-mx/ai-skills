@@ -212,6 +212,12 @@ test('resolvePaths discovers machine-local hook and config without hardcoding', 
     writeFileSync(hook, '')
     writeFileSync(cfg, '{}')
     assert.deepEqual(resolvePaths({}, {}, home), { script: hook, configPath: cfg })
+    mkdirSync(join(home, '.ai-hooks'), { recursive: true })
+    const sharedHook = join(home, '.ai-hooks', 'notify-hook.js')
+    const sharedCfg = join(home, '.ai-hooks', 'notify-config.json')
+    writeFileSync(sharedHook, '')
+    writeFileSync(sharedCfg, '{}')
+    assert.deepEqual(resolvePaths({}, {}, home), { script: sharedHook, configPath: sharedCfg })
     assert.equal(resolvePaths({ script: 'D:/custom/hook.js' }, {}, home).script, 'D:/custom/hook.js')
     assert.equal(resolvePaths({}, { NOTIFY_CONFIG: 'D:/custom/config.json' }, home).configPath, 'D:/custom/config.json')
   } finally { rmSync(home, { recursive: true, force: true }) }

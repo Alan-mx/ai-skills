@@ -20,11 +20,13 @@ const SAFE_ENV = /^(PATH|PATHEXT|SystemRoot|WINDIR|COMSPEC|USERPROFILE|HOME|LANG
 /** Portable defaults: the effective script/config live under the user's home, never in git. */
 export function resolvePaths(config = {}, env = process.env, home = homedir()) {
   const scriptCandidates = [
+    join(home, '.ai-hooks', 'notify-hook.js'),
     join(home, '.codex', 'hooks', 'notify-hook.js'),
     join(home, '.claude', 'notify-hook.js'),
     join(home, '.claude', 'hooks', 'notify-hook.js'),
   ]
   const configCandidates = [
+    join(home, '.ai-hooks', 'notify-config.json'),
     join(home, '.codex', 'hooks', 'notify-config.json'),
     join(home, '.claude', 'notify-config.json'),
   ]

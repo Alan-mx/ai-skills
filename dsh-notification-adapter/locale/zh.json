@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "通知适配器",
-    "description": "自动发现本机的 notify-hook.js 与 notify-config.json，在 DSH 任务完成或真实等待回复/授权时提醒；不自动批准权限，不读取或上传脚本凭据。完成通知保留脚本的时长和渠道宽限期设置，定时提问仍受 DSH 自身的等待期限限制。"
+    "description": "自动发现 ~/.ai-hooks（兼容旧目录）中的 notify-hook.js 与 notify-config.json，在 DSH 任务完成或真实等待回复/授权时提醒；不自动批准权限，不读取或上传脚本凭据。完成通知保留脚本的时长和渠道宽限期设置，定时提问仍受 DSH 自身的等待期限限制。"
   }
 }

@@ -17,7 +17,7 @@ export function text(value, max = 240) {
 /** Bounded, read-only lookup of the notification type whitelist. Never logs config contents. */
 export function isNotificationEnabled(configPath, kind, read = existsSync) {
   if (kind !== 'permission_prompt' && kind !== 'idle_prompt') return true
-  const target = configPath || join(homedir(), '.claude', 'notify-config.json')
+  const target = configPath || join(homedir(), '.ai-hooks', 'notify-config.json')
   let content
   try {
     if (!read(target)) return true // The user's script falls back to its built-in defaults.

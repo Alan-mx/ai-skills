@@ -15,16 +15,18 @@
 
 脚本 `notify-hook.js`：
 
-1. `~/.codex/hooks/notify-hook.js`
-2. `~/.claude/notify-hook.js`
-3. `~/.claude/hooks/notify-hook.js`
+1. `~/.ai-hooks/notify-hook.js`（跨工具共用，推荐）
+2. `~/.codex/hooks/notify-hook.js`（旧位置兼容）
+3. `~/.claude/notify-hook.js`
+4. `~/.claude/hooks/notify-hook.js`
 
 配置 `notify-config.json`：
 
 1. 环境变量 `NOTIFY_CONFIG`（需为绝对路径）
-2. `~/.codex/hooks/notify-config.json`
-3. `~/.claude/notify-config.json`
-4. 以上都未找到时，交给脚本自己使用 `~/.claude/notify-config.json` 或内置默认值
+2. `~/.ai-hooks/notify-config.json`（跨工具共用，推荐）
+3. `~/.codex/hooks/notify-config.json`（旧位置兼容）
+4. `~/.claude/notify-config.json`
+5. 以上都未找到时，交给脚本自己使用 `~/.ai-hooks/notify-config.json` 或内置默认值
 
 只在机器把脚本放到别处时，才在插件配置中显式设置 `script` / `configPath` 绝对路径。`notify-config.json` 含 webhook URL、密钥等个人凭据，**永不入库**；插件只读取其中的 `events.Notification` 与 `notificationTypes` 判断提醒类型，不读取或打印凭据。
 
@@ -41,7 +43,7 @@
 
 ## 与 `ai-skills/notify` 的关系
 
-`ai-skills/notify/notify-hook.js` 是**源**；`~/.codex/hooks/notify-hook.js` 或 `~/.claude/notify-hook.js` 是各机器的**生效副本**。Codex 的 `~/.codex/hooks.json` 里注册的是生效副本的绝对路径，所以脚本会放在 `~/.codex/hooks/` 下；`notify-config.json` 是同一套脚本使用的本机渠道配置（状态目录、最短任务时长、渠道开关与延迟、webhook 凭据），按机器各自维护，不提交到仓库。
+`ai-skills/notify/notify-hook.js` 是**源**；`~/.ai-hooks/notify-hook.js` 是各机器的**生效副本**，由 Claude Code、Codex、DSH 共同引用，卸载任一工具都不影响其余工具。`notify-config.json` 是同一套脚本使用的本机渠道配置（状态目录、最短任务时长、渠道开关与延迟、webhook 凭据），按机器各自维护，不提交到仓库。
 
 ## 当前 DSH 版本的限制
 
@@ -53,13 +55,13 @@
 ## 自检
 
 ```powershell
-node --test D:\workspace\ai-skills\dsh-notification-adapter\notification.test.mjs
+node --test <repo>\dsh-notification-adapter\notification.test.mjs
 ```
 
 通知脚本自带渠道自检（会向所有已启用渠道实际发送一条测试消息）：
 
 ```powershell
-node "$env:USERPROFILE\.codex\hooks\notify-hook.js" --app="DSH" --test
+node "$env:USERPROFILE\.ai-hooks\notify-hook.js" --app="DSH" --test
 ```
 
 ## 许可证

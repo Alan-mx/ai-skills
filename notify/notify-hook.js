@@ -26,7 +26,7 @@
 //   --app=<name>     指定标题里的客户端名（注册时写进 command 最稳妥）
 //   --config=<path>  指定配置文件（等价于环境变量 NOTIFY_CONFIG）
 //
-// 配置默认 ~/.claude/notify-config.json（含 webhook 凭据，永不入库；仓库只放 example 模板）。
+// 配置默认 ~/.ai-hooks/notify-config.json（含 webhook 凭据，永不入库；仓库只放 example 模板）。
 // 任何异常一律 fail-open 退出，通知钩子绝不阻塞工具调用与会话。
 
 const fs = require('fs');
@@ -38,8 +38,8 @@ const https = require('https');
 const { spawn, execFileSync } = require('child_process');
 
 const HOME = os.homedir();
-const DEFAULT_CONFIG_PATH = path.join(HOME, '.claude', 'notify-config.json');
-const DEFAULT_STATE_DIR = path.join(HOME, '.claude', 'notify-state');
+const DEFAULT_CONFIG_PATH = path.join(HOME, '.ai-hooks', 'notify-config.json');
+const DEFAULT_STATE_DIR = path.join(HOME, '.ai-hooks', 'notify-state');
 const REQUEST_TIMEOUT_MS = 8000;
 
 const DEFAULT_CONFIG = {
@@ -72,7 +72,7 @@ function readStdin() { try { return fs.readFileSync(0, 'utf8'); } catch (e) { re
 
 function getDefaultConfig() { return JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
 
-// 配置文件优先级：--config= > NOTIFY_CONFIG > ~/.claude/notify-config.json
+// 配置文件优先级：--config= > NOTIFY_CONFIG > ~/.ai-hooks/notify-config.json
 function resolveConfigPath(argv, env) {
   const flag = (argv || []).find(a => a.startsWith('--config='));
   if (flag) return flag.slice('--config='.length);
